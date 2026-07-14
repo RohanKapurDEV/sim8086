@@ -4,8 +4,6 @@ An Intel 8086 instruction decoder and (partial) simulator, written in Rust as pa
 
 It reads a binary of assembled 8086 machine code, disassembles it back into NASM-style assembly, and can optionally simulate the effect of instructions on CPU registers and flags.
 
-> Despite the name of the course, this decoder is not performance-aware at all — that wasn't the objective of this part. It works with the course's listing files and any other binary that sticks to the implemented instruction subset.
-
 ## Usage
 
 ```sh
