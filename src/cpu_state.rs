@@ -81,6 +81,12 @@ impl CpuState {
         }
     }
 
+    #[allow(dead_code)]
+    pub fn get_ip(&self) -> i16 {
+        self.ip
+    }
+
+    #[allow(dead_code)]
     pub fn modify_ip(&mut self, value: i16) {
         self.ip += value;
     }
@@ -109,12 +115,8 @@ impl CpuState {
             "bp" => self.bp.get(),
             "sp" => self.sp.get(),
 
-            _ => panic!("Unknown register: {}", register),
+            _ => panic!("Unknown register: {register}"),
         }
-    }
-
-    pub fn get_ip(&self) -> i16 {
-        self.ip
     }
 
     /// Set new value for the register
@@ -143,7 +145,7 @@ impl CpuState {
 
             "ip" => panic!("Cannot set IP directly, use modify_ip() instead"),
 
-            _ => panic!("Unknown register: {}", register),
+            _ => panic!("Unknown register: {register}"),
         }
     }
 
@@ -163,7 +165,7 @@ impl CpuState {
         match flag {
             "sign" => self.sign_flag = value,
             "zero" => self.zero_flag = value,
-            _ => panic!("Unknown flag: {}", flag),
+            _ => panic!("Unknown flag: {flag}"),
         }
     }
 }
